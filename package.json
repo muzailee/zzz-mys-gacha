@@ -1,0 +1,23 @@
+{
+  "name": "zzz-mys-gacha",
+  "version": "1.0.0",
+  "description": "绝区零 米游社调频记录",
+  "type": "module",
+  "main": "index.js",
+  "author": "muzailee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muzailee/zzz-mys-gacha.git"
+  },
+  "keywords": [
+    "yunzai",
+    "trss-yunzai",
+    "zzz",
+    "绝区零",
+    "米游社",
+    "调频",
+    "gacha"
+  ],
+  "homepage": "https://github.com/muzailee/zzz-mys-gacha"
+}

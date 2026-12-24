@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1400px; background: #0f1218; color: #e8e8e8; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; padding: 22px; }
+  .wrap { background: linear-gradient(160deg, #1c212b 0%, #12151b 100%); border: 1px solid #2b3240; border-radius: 16px; padding: 22px; }
+
+  /* 头部 */
+  .top { display: flex; align-items: center; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid #2b3240; }
+  .avatar img { width: 74px; height: 74px; border-radius: 50%; border: 2px solid #c9a227; background: #222937; display: block; }
+  .who { display: flex; flex-direction: column; gap: 6px; }
+  .nick { font-size: 30px; font-weight: bold; color: #ffd75e; }
+  .lv { font-size: 18px; color: #9aa4b2; margin-left: 10px; font-weight: normal; }
+  .meta { font-size: 15px; color: #8b95a5; }
+  .sum { margin-left: auto; display: flex; gap: 12px; }
+  .sum-item { background: #1e2531; border: 1px solid #2b3240; border-radius: 10px; padding: 10px 20px; text-align: center; min-width: 116px; }
+  .sum-item .num { display: block; font-size: 30px; font-weight: bold; color: #ffd75e; }
+  .sum-item .lab { font-size: 14px; color: #8b95a5; }
+
+  /* 资源（当前持有） */
+  .tickets-label { font-size: 12px; color: #8b95a5; margin-top: 16px; margin-bottom: 8px; }
+  .tickets { display: flex; gap: 10px; }
+  .tk { flex: 1; background: #1e2531; border: 1px solid #2b3240; border-radius: 10px; padding: 10px 14px; display: flex; align-items: baseline; gap: 10px; }
+  .tk-num { font-size: 26px; font-weight: bold; color: #7fd1ff; }
+  .tk-lab { font-size: 14px; color: #9aa4b2; }
+
+  /* 频段卡片 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+  .sec { background: #1a1f29; border: 1px solid #2b3240; border-radius: 12px; padding: 14px 16px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; }
+  .sec-name { font-size: 22px; font-weight: bold; color: #ffd75e; }
+  .sec-total { margin-left: auto; font-size: 15px; color: #9aa4b2; }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; font-size: 14px; color: #8b95a5; }
+  .bar-row b { color: #ffd75e; font-size: 16px; }
+  .bar { flex: 1; height: 6px; background: #2a3240; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #ffb347, #ffd75e); }
+  .bar-row .right { text-align: right; }
+
+  .up-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; color: #8b95a5; }
+  .up-item { background: #2a3345; border: 1px solid #c9a227; border-radius: 6px; padding: 2px 10px; color: #ffd75e; }
+  .up-tag { color: #ff8a8a; margin-left: 4px; font-size: 12px; }
+
+  .stats { display: flex; gap: 8px; margin-bottom: 12px; }
+  .st { flex: 1; background: #1e2531; border-radius: 8px; padding: 8px 0; text-align: center; }
+  .st b { display: block; font-size: 21px; color: #7fd1ff; }
+  .st i { font-style: normal; font-size: 12px; color: #8b95a5; }
+
+  .recs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .rec { position: relative; background: #1e2531; border-radius: 10px; padding: 6px 4px 6px; text-align: center; border: 1px solid #2b3240; }
+  .rec.up { border-color: #c9a227; }
+  .ico img { width: 66px; height: 66px; border-radius: 8px; object-fit: cover; display: block; margin: 0 auto; }
+  .cnt { position: absolute; top: 3px; left: 3px; background: rgba(0,0,0,.7); border-radius: 6px; font-size: 12px; padding: 0 6px; color: #ffd75e; }
+  .nm { font-size: 14px; margin-top: 4px; color: #f0f0f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sub { font-size: 12px; color: #8b95a5; margin-top: 1px; }
+  .empty { text-align: center; color: #6b7484; font-size: 14px; padding: 30px 0; }
+  footer { margin-top: 14px; text-align: center; font-size: 13px; color: #6b7484; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="avatar"><img src="{{headIcon}}" /></div>
+    <div class="who">
+      <div class="nick">{{if nickname}}{{nickname}}{{else}}UID {{uid}}{{/if}}<span class="lv">{{if level}}Lv.{{level}}{{/if}}</span></div>
+      <div class="meta">UID {{uid}} · 数据版本 {{curVer}} · 通行证 {{ltuid}}</div>
+    </div>
+    <div class="sum">
+      <div class="sum-item"><span class="num">{{totalGacha}}</span><span class="lab">总调频</span></div>
+      <div class="sum-item"><span class="num">{{totalS}}</span><span class="lab">S 级</span></div>
+      <div class="sum-item"><span class="num">{{avgS}}</span><span class="lab">平均出S</span></div>
+    </div>
+  </div>
+
+  <div class="tickets-label">当前持有资源</div>
+  <div class="tickets">
+    {{each tickets t}}
+    <div class="tk"><span class="tk-num">{{t.count}}</span><span class="tk-lab">{{t.name}}{{t.unit}}</span></div>
+    {{/each}}
+  </div>
+
+  <div class="grid">
+  {{each sections s}}
+  {{if s.hasData}}
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-name">{{s.name}}</span>
+        <span class="sec-total">共 {{s.total}} 抽</span>
+      </div>
+      <div class="bar-row">
+        <span>距上次 S <b>{{s.lastS}}</b> 抽</span>
+        <div class="bar"><div class="bar-fill" style="width:{{s.progress}}%"></div></div>
+        <span class="right">保底 {{s.guarantee}}，还差 <b>{{s.remain}}</b> 抽</span>
+      </div>
+      {{if s.currentUp}}
+      <div class="up-row">当前 UP
+        {{each s.currentUp.items it}}
+        <span class="up-item">{{it.name}}{{if it.upTag}}<span class="up-tag">{{it.upTag}}</span>{{/if}}</span>
+        {{/each}}
+      </div>
+      {{/if}}
+      <div class="stats">
+        <div class="st"><b>{{s.sCount}}</b><i>S 级</i></div>
+        {{if s.showUp}}
+        <div class="st"><b>{{s.upCount}}</b><i>UP 数</i></div>
+        {{/if}}
+        <div class="st"><b>{{s.avgS}}</b><i>平均出S</i></div>
+        {{if s.showUp}}
+        <div class="st"><b>{{s.avgUp}}</b><i>平均出UP</i></div>
+        {{/if}}
+      </div>
+      {{if s.records.length}}
+      <div class="recs">
+        {{each s.records r}}
+        <div class="rec {{if r.isUp}}up{{/if}}">
+          <div class="ico"><img src="{{r.icon}}" /></div>
+          <div class="cnt">{{r.count}}</div>
+          <div class="nm">{{r.name}}</div>
+          <div class="sub">{{r.typeName}}{{if r.isUp}}·UP{{/if}} {{r.version}}</div>
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <div class="empty">该频段暂无 S 级调频记录</div>
+      {{/if}}
+    </section>
+  {{/if}}
+  {{/each}}
+  </div>
+
+  <footer>数据来源：米游社调频统计 · 含全部历史记录</footer>
+</div>
+</body>
+</html>
